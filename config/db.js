@@ -1,3 +1,4 @@
+
 const mysql = require("mysql2/promise");
 
 for (const key of ["DB_HOST", "DB_USER", "DB_NAME"]) {
@@ -12,7 +13,8 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME,
   waitForConnections: true,
   connectionLimit: 10,
-  queueLimit: 0
+  queueLimit: 0,
+  allowPublicKeyRetrieval: true
 });
 
 module.exports = pool;
